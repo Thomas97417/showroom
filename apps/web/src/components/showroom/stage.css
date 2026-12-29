@@ -196,18 +196,6 @@
   }
 }
 
-.view-switch .open-model {
-  display: flex;
-  align-items: center;
-  gap: 6px;
-  margin-left: 4px;
-  color: var(--primary);
-  background: #d2ff3f15;
-}
-.view-switch .open-model:hover {
-  background: var(--primary);
-  color: var(--primary-foreground);
-}
 .stage-tools {
   position: absolute;
   top: 36px;
@@ -229,6 +217,21 @@
   padding: 8px 18px;
   font-size: 13px;
   text-align: center;
+}
+.showroom[data-expanded="false"] .model-status {
+  grid-row: 2 / 3;
+  top: 5%;
+  left: 62.5%;
+  pointer-events: none;
+}
+@media (max-width: 800px), (max-aspect-ratio: 1/1) {
+  .showroom[data-expanded="false"] .model-status {
+    grid-row: 3 / 4;
+    top: 0;
+    left: 50%;
+    padding: 5px 12px;
+    font-size: 12px;
+  }
 }
 @media (max-width: 639px) {
   .stage-tools {

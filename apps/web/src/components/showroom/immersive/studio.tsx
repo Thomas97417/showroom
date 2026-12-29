@@ -12,10 +12,10 @@ function CeilingLight() {
   const ring = useRef<Mesh>(null);
   useFrame(({ camera }) => {
     // Don't fly through the fixture when looking down on the roof.
-    if (ring.current) ring.current.visible = camera.position.y < 3.2;
+    if (ring.current) ring.current.visible = camera.position.y < 2.6;
   });
   return (
-    <mesh ref={ring} position={[0, 2.95, 0]} rotation-x={Math.PI / 2}>
+    <mesh ref={ring} position={[0, 2.4, 0]} rotation-x={Math.PI / 2}>
       <torusGeometry args={[3.65, 0.019, 8, 160]} />
       <meshBasicMaterial toneMapped={false} />
       <mesh>

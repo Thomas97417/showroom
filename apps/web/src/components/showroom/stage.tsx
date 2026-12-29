@@ -1,4 +1,5 @@
-import { Box, Camera, Minimize, ZoomIn, ZoomOut } from "lucide-react";
+import { ClientOnly } from "@tanstack/react-router";
+import { Camera, Minimize, ZoomIn, ZoomOut } from "lucide-react";
 import { useEffect, useRef, useState } from "react";
 import { interactiveModel, sceneImage, type Car } from "@/lib/showroom/catalog";
 import { m } from "@/paraglide/messages.js";
@@ -10,11 +11,10 @@ type StageProps = {
   expanded: boolean;
   canStep: boolean;
   onStep: (offset: number) => void;
-  onExpand: () => void;
   onExit: () => void;
 };
 
-export function Stage({ car, expanded, canStep, onStep, onExpand, onExit }: StageProps) {
+export function Stage({ car, expanded, canStep, onStep, onExit }: StageProps) {
   const [rear, setRear] = useState(false);
   const [zoom, setZoom] = useState(false);
   useEffect(() => {
@@ -58,11 +58,6 @@ export function Stage({ car, expanded, canStep, onStep, onExpand, onExit }: Stag
         <button aria-pressed={rear} onClick={() => setRear(true)}>
           {m.view_back()}
         </button>
-        {model && !expanded && (
-          <button className="open-model" aria-label={m.view_3d()} onClick={onExpand}>
-            <Box className="size-4" /> 3D
-          </button>
-        )}
       </div>
       {expanded && (
         <button
@@ -91,8 +86,10 @@ export function Stage({ car, expanded, canStep, onStep, onExpand, onExit }: Stag
           onAnimationEnd={() => setPrevious(current)}
         />
       </div>
-      {expanded && model ? (
-        <ImmersiveModel src={model.src} rear={rear} fallback={photoControls} />
+      {model ? (
+        <ClientOnly fallback={photoControls}>
+          <ImmersiveModel key={model.src} src={model.src} rear={rear} fallback={photoControls} />
+        </ClientOnly>
       ) : (
         photoControls
       )}

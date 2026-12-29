@@ -1,0 +1,100 @@
+/* Keep the orbit centered on the car, with the specs to its left. */
+.showroom[data-expanded="false"] {
+  .studio-scene:has(+ .model-viewport) {
+    clip-path: inset(0 0 var(--dock));
+  }
+  .model-viewport {
+    grid-row: 2 / 3;
+    inset: 0 0 -2dvh;
+    overflow: hidden;
+  }
+  .model-frame {
+    inset: -2dvh -6.25% 0 18.75%;
+  }
+  .model-viewport::after {
+    background:
+      linear-gradient(90deg, var(--background) 19%, #090a0ccc 25%, transparent 36%),
+      linear-gradient(0deg, var(--background), transparent 19%);
+  }
+  .model-controls {
+    display: grid;
+    grid-template-columns: 1fr auto 1fr;
+    align-items: center;
+    position: absolute;
+    grid-row: 2 / 3;
+    inset: auto var(--edge) 2.5dvh calc(25% + var(--edge));
+    pointer-events: none;
+  }
+  .model-controls > div {
+    position: static;
+    transform: none;
+    grid-row: auto;
+    pointer-events: auto;
+  }
+  .paint-options {
+    justify-self: start;
+  }
+  .camera-tools {
+    justify-self: end;
+  }
+  .model-hint {
+    display: none;
+  }
+}
+
+@media (min-width: 801px) and (max-height: 790px) {
+  .showroom[data-expanded="false"] .model-controls {
+    bottom: 1dvh;
+  }
+}
+
+@media (max-width: 800px), (max-aspect-ratio: 1/1) {
+  .showroom[data-expanded="false"] {
+    .studio-scene:has(+ .model-viewport) {
+      clip-path: inset(100px 0 12px);
+    }
+    .model-viewport {
+      grid-row: 3 / 4;
+      inset: 0 0 -8px;
+    }
+    .model-frame {
+      inset: -54px -8% 0;
+    }
+    .model-viewport::after {
+      background: linear-gradient(#101113, transparent 18%, transparent 72%, #101113 98%);
+    }
+    .model-controls {
+      grid-row: 3 / 4;
+      inset: auto var(--edge) 2px;
+    }
+  }
+}
+
+@media (max-width: 620px) {
+  .showroom[data-expanded="false"] {
+    .model-controls {
+      display: flex;
+      justify-content: center;
+      gap: 12px;
+    }
+    .camera-tools {
+      display: none;
+    }
+    .paint-options {
+      gap: 0;
+    }
+    .paint-options span {
+      width: 18px;
+      height: 18px;
+    }
+    .model-controls .view-switch button {
+      padding-inline: 10px;
+    }
+  }
+}
+
+@media (max-width: 380px) {
+  .showroom[data-expanded="false"] .model-controls .view-switch svg {
+    display: none;
+  }
+}

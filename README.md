@@ -13,9 +13,9 @@ Le [catalogue](packages/backend/convex/lib/cars.ts) est disponible sans compte. 
 
 Lorsque `VITE_CONVEX_URL` et `VITE_CONVEX_SITE_URL` sont configurées, le site interroge [Convex](packages/backend/convex/showroom.ts) et active les comptes du starter. Pour que les sessions fonctionnent, définissez également `SITE_URL` et `BETTER_AUTH_SECRET` sur ce déploiement.
 
-Dans le catalogue, les flèches du clavier ou un balayage sur la voiture changent le modèle. Ouvrez la recherche avec `Ctrl+K` ou `⌘K`. La touche `Échap` ferme la fenêtre active ou la vue immersive.
+Dans le catalogue, utilisez le carrousel ou les flèches du clavier pour changer de modèle. Vous pouvez aussi balayer les photos des voitures. Ouvrez la recherche avec `Ctrl+K` ou `⌘K`. La touche `Échap` ferme la fenêtre active ou la vue immersive.
 
-Sur la [BMW M4 Competition](http://localhost:3001/?model=m4), sélectionnez **3D** ou ouvrez la vue immersive. Faites glisser la voiture pour tourner autour, utilisez la molette ou pincez pour zoomer et choisissez une teinte. Pour déplacer le cadrage, faites glisser avec le bouton droit ou deux doigts. Au clavier, placez le focus sur la scène avec `Tab`, puis utilisez les flèches pour tourner, `+` et `−` pour zoomer et `0` pour recentrer. Les boutons en bas à droite changent de voiture.
+La [BMW M4 Competition](http://localhost:3001/?model=m4) s’affiche directement en 3D. Faites glisser la voiture pour tourner autour, utilisez la molette ou pincez pour zoomer et choisissez une teinte. Pour déplacer le cadrage, faites glisser avec le bouton droit ou deux doigts. Au clavier, placez le focus sur la scène avec `Tab`, puis utilisez les flèches pour tourner, `+` et `−` pour zoomer et `0` pour recentrer. L’icône d’agrandissement ouvre la vue immersive en conservant l’angle, le zoom et la teinte.
 
 Consultez la [documentation des visuels](docs/visuels-showroom.md) pour les fichiers et leurs prompts. Lancez `bun run --cwd apps/web test:showroom` pour contrôler les données, les visuels et les filtres.
 

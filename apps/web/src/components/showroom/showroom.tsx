@@ -79,7 +79,6 @@ export function Showroom({ cars, model, onSelect }: ShowroomProps) {
         expanded={expanded}
         canStep={visible.length > 1}
         onStep={step}
-        onExpand={() => setExpanded(true)}
         onExit={() => setExpanded(false)}
       />
       {!expanded && (

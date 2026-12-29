@@ -1,3 +1,5 @@
+@import "./catalog-view.css";
+
 .model-viewport {
   position: absolute;
   inset: 0;
@@ -5,11 +7,18 @@
   cursor: grab;
   outline-offset: -3px;
 }
+.model-frame {
+  position: absolute;
+  inset: 0;
+}
+.model-controls {
+  display: contents;
+}
 .model-viewport:active {
   cursor: grabbing;
 }
 .camera-tools,
-.model-viewport ~ div h1 {
+.showroom[data-expanded="true"] .model-viewport ~ div h1 {
   filter: drop-shadow(0 1px 3px #000b);
 }
 .model-viewport::after {
@@ -81,7 +90,7 @@
   }
 }
 @media (max-height: 520px) and (min-width: 560px) and (max-width: 800px) {
-  .showroom[data-expanded="true"] .model-viewport ~ .view-switch {
+  .showroom[data-expanded="true"] .model-controls .view-switch {
     bottom: 28px;
   }
   .paint-options {

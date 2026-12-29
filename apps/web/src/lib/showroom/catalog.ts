@@ -108,6 +108,16 @@ export const profileImage = (car: Car) => "/showroom/profiles/" + car.id + ".web
 export const sceneImage = (car: Car, rear: boolean) =>
   "/showroom/cars/" + car.id + (rear ? "-rear" : "") + ".webp";
 
+const m4Model = {
+  src: "/showroom/models/m4.glb",
+  title: "BMW M4 Competition M Package",
+  author: "SRT Perfomance™",
+  source: "https://github.com/coopercodes/bmwGLB",
+  license: "https://creativecommons.org/licenses/by/4.0/",
+};
+
+export const interactiveModel = (car: Car) => (car.id === "m4" ? m4Model : undefined);
+
 export const buyingNotes: Record<string, () => string> = {
   gt3: m.note_gt3,
   m4: m.note_m4,

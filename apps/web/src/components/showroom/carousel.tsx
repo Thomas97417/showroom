@@ -1,7 +1,7 @@
 import { useEffect, useRef } from "react";
 import { ChevronLeft, ChevronRight, SlidersHorizontal, X } from "lucide-react";
 import { Button } from "@/components/ui/button";
-import { profileImage, type Car } from "@/lib/showroom/catalog";
+import { interactiveModel, profileImage, type Car } from "@/lib/showroom/catalog";
 import { m } from "@/paraglide/messages.js";
 
 type CarouselProps = {
@@ -107,6 +107,11 @@ export function Carousel({
             aria-pressed={car === current}
             className="model-card relative flex shrink-0 flex-col items-center justify-center"
           >
+            {interactiveModel(car) && (
+              <span className="absolute top-1.5 right-2 text-[10px] font-bold tracking-wider text-primary">
+                3D
+              </span>
+            )}
             <img alt="" draggable={false} src={profileImage(car)} />
             <span className="model-label">
               <span>{car.brand}</span> <strong>{car.model}</strong>

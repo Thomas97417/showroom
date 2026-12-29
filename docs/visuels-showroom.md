@@ -13,6 +13,14 @@ Les fichiers WebP sont rangés dans [le dossier public](../apps/web/public/showr
 
 Les emblèmes proviennent de [Car Logos Dataset](https://github.com/filippofilip95/car-logos-dataset). Les images ont été recadrées et converties en WebP. Les marques et leurs emblèmes appartiennent à leurs titulaires respectifs.
 
+## BMW M4 en 3D
+
+La vue immersive charge [le modèle GLB](../apps/web/public/showroom/models/m4.glb) à la demande. Les autres véhicules conservent leurs vues fixes. Ces vues restent disponibles si le modèle ne se charge pas ou si le navigateur ne peut pas afficher la scène WebGL.
+
+- [BMW M4 Competition M Package](https://sketchfab.com/3d-models/bmw-m4-competition-m-package-5c0a2dafb1ad408d9fc9eeef9aee531b) de [𝙎𝙍𝙏 𝙋𝙚𝙧𝙛𝙤𝙢𝙖𝙣𝙘𝙚™](https://sketchfab.com/TheRealSRT), sous [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). Le fichier source provient de la [copie publiée par Cooper Codes](https://github.com/coopercodes/bmwGLB). La version du showroom est une illustration. Les accessoires, les teintes et la finition peuvent différer de la M4 de 2025.
+- Adaptations avec glTF Transform 4.5.1, suppression des bandes et du grand aileron, mise à l’échelle et centrage, réglage des matériaux et des feux, compression Meshopt et textures WebP. La carrosserie utilise le matériau `Paint`. Le modèle mesure 4,8 m, avec l’avant vers +Z et les roues au sol à Y = 0.
+- [Concrete Floor Worn 001](https://polyhaven.com/a/concrete_floor_worn_001) de Dimitrios Savva et Rico Cilliers, [CC0](https://polyhaven.com/license). Le sol et les murs utilisent la même [texture locale](../apps/web/public/showroom/models/concrete.jpg).
+
 ## Prompts ImageGen
 
 ### Scène de référence et Porsche de face

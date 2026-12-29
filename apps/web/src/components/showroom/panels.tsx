@@ -1,7 +1,13 @@
 import { ArrowUpRight, Columns2, Plus, X } from "lucide-react";
 import { useState } from "react";
 import { Button } from "@/components/ui/button";
-import { buyingNotes, profileImage, specifications, type Car } from "@/lib/showroom/catalog";
+import {
+  buyingNotes,
+  interactiveModel,
+  profileImage,
+  specifications,
+  type Car,
+} from "@/lib/showroom/catalog";
 import type { Shortlist } from "@/lib/showroom/use-shortlist";
 import { m } from "@/paraglide/messages.js";
 import { FavoriteButton } from "./overview";
@@ -48,6 +54,7 @@ export function Details({
   onCompare: () => void;
 }) {
   const full = comparison.full && !comparison.has(car);
+  const model = interactiveModel(car);
   return (
     <Panel title={m.details_title()} onClose={onClose} wide>
       <div className="grid gap-6 md:grid-cols-[2fr_3fr] md:gap-9">
@@ -107,6 +114,18 @@ export function Details({
       </div>
       <p className="mt-4 border-t pt-4 text-xs leading-relaxed text-muted-foreground">
         {m.price_note()}
+        {model && (
+          <span className="mt-1 block">
+            <a className="underline" href={model.source} target="_blank" rel="noreferrer">
+              {model.title}
+            </a>{" "}
+            © {model.author} ·{" "}
+            <a className="underline" href={model.license} target="_blank" rel="noreferrer">
+              CC BY 4.0
+            </a>{" "}
+            · {m.model_adapted()}
+          </span>
+        )}
       </p>
     </Panel>
   );

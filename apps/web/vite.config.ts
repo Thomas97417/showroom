@@ -23,6 +23,8 @@ export default defineConfig({
             codeSplitting: {
               groups: [
                 { name: "react", test: /node_modules\/(react|react-dom|scheduler)\// },
+                { name: "three-core", test: /node_modules\/three\/build\/three\.core\.js$/ },
+                { name: "three-webgl", test: /node_modules\/three\/build\/three\.module\.js$/ },
                 {
                   name: "data",
                   test: /node_modules\/(convex|@convex-dev|better-auth|@better-auth)\//,

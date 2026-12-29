@@ -1,8 +1,10 @@
 import { test, expect } from "bun:test";
 import { cars } from "@my-better-t-app/backend/convex/lib/cars";
+import { MeshoptDecoder } from "three/addons/libs/meshopt_decoder.module.js";
 import {
   buyingNotes,
   filterCars,
+  interactiveModel,
   profileImage,
   sceneImage,
   searchCars,
@@ -22,6 +24,43 @@ test("each model has a unique ID, three local views, a badge and an information 
     }
     expect(new URL(car.source).protocol).toBe("https:");
     expect(buyingNotes[car.id]().length).toBeGreaterThan(0);
+  }
+});
+
+test("the M4 has a self-contained, credited 3D model with a paintable body", async () => {
+  const interactive = cars.filter(interactiveModel);
+  expect(interactive.map((car) => car.id)).toEqual(["m4"]);
+  const model = interactiveModel(interactive[0]);
+  const glb = Buffer.from(
+    await Bun.file(new URL("../public" + model.src, import.meta.url)).arrayBuffer(),
+  );
+  expect(glb.toString("ascii", 0, 4)).toBe("glTF");
+  expect(glb.readUInt32LE(4)).toBe(2);
+  expect(glb.readUInt32LE(8)).toBe(glb.length);
+  const jsonEnd = 20 + glb.readUInt32LE(12);
+  const data = JSON.parse(glb.toString("utf8", 20, jsonEnd));
+  expect(data.asset.extras.title).toBe(model.title);
+  expect(data.asset.extras.author.normalize("NFKC")).toContain(model.author.normalize("NFKC"));
+  expect(data.asset.extras.license).toContain("CC-BY-4.0");
+  expect([...data.images, ...data.buffers].every((item) => !item.uri)).toBe(true);
+  const paint = data.materials.findIndex((material) => material.name === "Paint");
+  expect(data.meshes.some((mesh) => mesh.primitives.some((p) => p.material === paint))).toBe(true);
+
+  await MeshoptDecoder.ready;
+  const binary = glb.subarray(jsonEnd + 8);
+  for (const view of data.bufferViews) {
+    const compressed = view.extensions?.EXT_meshopt_compression;
+    if (!compressed) continue;
+    const { byteOffset = 0, byteLength, count, byteStride, mode, filter } = compressed;
+    const source = binary.subarray(byteOffset, byteOffset + byteLength);
+    MeshoptDecoder.decodeGltfBuffer(
+      new Uint8Array(view.byteLength),
+      count,
+      byteStride,
+      source,
+      mode,
+      filter,
+    );
   }
 });
 

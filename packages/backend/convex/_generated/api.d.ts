@@ -13,6 +13,7 @@ import type * as env from "../env.js";
 import type * as healthCheck from "../healthCheck.js";
 import type * as http from "../http.js";
 import type * as imageLifecycle from "../imageLifecycle.js";
+import type * as lib_cars from "../lib/cars.js";
 import type * as lib_demoProjects from "../lib/demoProjects.js";
 import type * as lib_imagePolicy from "../lib/imagePolicy.js";
 import type * as lib_projectFields from "../lib/projectFields.js";
@@ -22,6 +23,7 @@ import type * as notifications from "../notifications.js";
 import type * as projects from "../projects.js";
 import type * as r2 from "../r2.js";
 import type * as sendEmails from "../sendEmails.js";
+import type * as showroom from "../showroom.js";
 
 import type {
   ApiFromModules,
@@ -35,6 +37,7 @@ declare const fullApi: ApiFromModules<{
   healthCheck: typeof healthCheck;
   http: typeof http;
   imageLifecycle: typeof imageLifecycle;
+  "lib/cars": typeof lib_cars;
   "lib/demoProjects": typeof lib_demoProjects;
   "lib/imagePolicy": typeof lib_imagePolicy;
   "lib/projectFields": typeof lib_projectFields;
@@ -44,6 +47,7 @@ declare const fullApi: ApiFromModules<{
   projects: typeof projects;
   r2: typeof r2;
   sendEmails: typeof sendEmails;
+  showroom: typeof showroom;
 }>;
 
 /**

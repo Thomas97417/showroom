@@ -1,13 +1,13 @@
 import { defineConfig } from "@inlang/paraglide-js";
 
-export const homePaths = { en: "/", fr: "/fr" } as const;
+export const homePaths = { fr: "/", en: "/en" } as const;
 
 export default defineConfig({
   outdir: "./src/paraglide",
   emitTsDeclarations: true,
   outputStructure: "locale-modules",
   strategy: ["cookie", "preferredLanguage", "baseLocale"],
-  cookieName: "toma_locale",
+  cookieName: "showroom_locale",
   cookieSameSite: "lax",
   cookieSecure: "auto",
   trailingSlash: "never",

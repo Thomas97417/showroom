@@ -1,0 +1,155 @@
+.carousel {
+  grid-row: 3;
+  min-width: 0;
+  padding-bottom: var(--bottom-gap);
+}
+.carousel-bar {
+  height: var(--bar-height);
+  margin-bottom: var(--bar-gap);
+}
+.showroom-theme .filter-button {
+  height: var(--bar-height);
+  border-color: #ffffff38;
+  font-size: clamp(13px, 1vw, 17px);
+  gap: 10px;
+}
+.showroom-theme .filter-button[aria-pressed="true"] {
+  color: var(--primary);
+  border-color: #d2ff3f8a;
+}
+.position-counter {
+  font-size: clamp(15px, 1.12vw, 20px);
+}
+.position-counter strong {
+  font-weight: 680;
+  font-size: 1.35em;
+}
+.showroom-theme .model-arrows button {
+  width: var(--bar-height);
+  height: var(--bar-height);
+  border-color: #ffffff38;
+  background-color: #ffffff08;
+}
+.showroom-theme .model-arrows button:hover {
+  background: #ffffff20;
+}
+.model-track {
+  --columns: 6;
+  --gutter: clamp(10px, 1.08vw, 22px);
+  gap: var(--gutter);
+  padding: 3px;
+  margin: -3px;
+  scrollbar-width: none;
+  scroll-behavior: smooth;
+  scroll-snap-type: x mandatory;
+  scroll-padding-inline: 3px;
+}
+.model-card {
+  width: calc((100% + var(--gutter)) / var(--columns) - var(--gutter));
+  height: var(--tile-height);
+  scroll-snap-align: start;
+  border: 1px solid #ffffff24;
+  border-radius: clamp(9px, 0.8vw, 16px);
+  background: linear-gradient(155deg, #ffffff13, #ffffff06), #111215ba;
+  gap: clamp(8px, 1.4dvh, 20px);
+  transition:
+    background 0.22s,
+    border-color 0.2s;
+}
+.model-card img {
+  width: 80%;
+  height: 45%;
+  object-fit: contain;
+  filter: drop-shadow(0 5px 4px #000b);
+  transition: transform 0.32s;
+}
+.model-card:hover {
+  background-color: #ffffff14;
+  border-color: #ffffff61;
+}
+.model-card:hover img {
+  transform: translateY(-3px);
+}
+.model-card[aria-pressed="true"] {
+  border-color: var(--primary);
+  box-shadow: inset 0 0 0 1px var(--primary);
+  background: linear-gradient(158deg, #d2ff3f17, #d2ff3f02), #191b16cd;
+}
+.model-card:focus-visible {
+  outline-offset: -5px;
+}
+.model-label {
+  font-size: clamp(12px, 0.99vw, 18px);
+  white-space: nowrap;
+}
+.model-label span {
+  color: #b4b5ba;
+}
+.model-label strong {
+  font-weight: 650;
+}
+.model-card[aria-pressed="true"] .model-label,
+.model-card[aria-pressed="true"] .model-label span {
+  color: var(--primary);
+}
+@media (max-width: 1180px) {
+  .model-track {
+    --columns: 5;
+  }
+}
+@media (max-width: 960px) {
+  .model-track {
+    --columns: 4;
+  }
+}
+
+@media (max-width: 800px), (max-aspect-ratio: 1/1) {
+  .carousel {
+    grid-row: 6;
+  }
+  .model-track {
+    --columns: 2.3;
+    margin-right: calc(-1 * var(--edge));
+    padding-right: var(--edge);
+  }
+  .model-label {
+    font-size: clamp(11px, 2.9vw, 14px);
+  }
+  .model-card {
+    gap: 8px;
+  }
+  .position-counter {
+    font-size: 14px;
+  }
+}
+
+@media (max-width: 380px) {
+  .model-label {
+    font-size: 10.5px;
+  }
+  .carousel-bar > div {
+    gap: 8px;
+  }
+  .position-counter {
+    gap: 5px;
+  }
+}
+
+@media (max-width: 410px) {
+  .carousel-bar:has(.filter-button[aria-pressed="true"]) .position-counter {
+    display: none;
+  }
+}
+
+@media (min-width: 520px) and (max-width: 720px) {
+  .model-track {
+    --columns: 3.2;
+  }
+}
+
+@media (min-width: 721px) and (max-width: 800px),
+  (min-width: 721px) and (max-aspect-ratio: 1/1) {
+  .model-track {
+    --columns: 4;
+  }
+}

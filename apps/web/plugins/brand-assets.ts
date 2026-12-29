@@ -23,27 +23,27 @@ async function shareImage(
   tagline: string,
   output: string,
 ) {
-  const titleSize = Math.min(87, 1180 / Math.max(1, appConfig.name.length));
-  const subtitleSize = Math.min(36, 1100 / Math.max(1, tagline.length));
+  const titleSize = Math.min(54, 600 / Math.max(1, appConfig.name.length));
+  const subtitleSize = Math.min(23, 640 / Math.max(1, tagline.length));
   const text =
     Buffer.from(`<svg width="1200" height="630" xmlns="http://www.w3.org/2000/svg">
     <defs><linearGradient id="sky">
-      <stop stop-color="#fff0d9"/><stop offset="0.35" stop-color="#fff0d9" stop-opacity=".96"/>
-      <stop offset="0.74" stop-color="#fff0d9" stop-opacity="0"/>
+      <stop stop-color="#090a0c"/><stop offset="0.18" stop-color="#090a0c" stop-opacity=".96"/>
+      <stop offset="0.38" stop-color="#090a0c" stop-opacity="0"/>
     </linearGradient></defs>
     <rect width="1200" height="630" fill="url(#sky)"/>
-    <g fill="#174b40" font-family="sans-serif">
-      <text x="74" y="338" font-size="${titleSize}" font-weight="bold">${escapeText(appConfig.name)}</text>
-    <text x="78" y="404" font-size="${subtitleSize}">${escapeText(tagline)}</text>
+    <g fill="#ffffff" font-family="sans-serif">
+      <text x="50" y="330" font-size="${titleSize}" font-weight="bold">${escapeText(appConfig.name)}</text>
+    <text x="52" y="375" font-size="${subtitleSize}">${escapeText(tagline)}</text>
     </g>
   </svg>`);
   const mark = await sharp(logo, { density: 300 })
     .resize(100, 100, { fit: "contain", background: "transparent" })
     .png()
     .toBuffer();
-  await sharp(join(publicDir, "alpine-day.webp"))
+  await sharp(join(publicDir, "showroom/cars/gt3.webp"))
     .resize(1200, 630, { position: "right" })
-    .composite([{ input: text }, { input: mark, top: 140, left: 76 }])
+    .composite([{ input: text }, { input: mark, top: 150, left: 52 }])
     .png()
     .toFile(output);
 }
@@ -60,7 +60,7 @@ export function brandAssets(): Plugin {
       for (const size of sizes) {
         const margin = Math.round(size * 0.1);
         const side = size - 2 * margin;
-        const background = "#fffefa";
+        const background = "#0b0c0e";
         await sharp(logo, { density: 900 })
           .resize(side, side, { fit: "contain", background })
           .flatten({ background })
@@ -100,8 +100,8 @@ export function brandAssets(): Plugin {
             lang: locale,
             start_url: homePaths[locale],
             display: "standalone",
-            background_color: "#faf9f5",
-            theme_color: "#174b40",
+            background_color: "#090a0c",
+            theme_color: "#090a0c",
             icons: sizes
               .filter((size) => size >= 192)
               .map((size) => ({

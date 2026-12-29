@@ -21,7 +21,7 @@ before(async () => {
     }
     return Response.json({ message: "No session" }, { status: 401 });
   };
-  app = (await import("../dist/server/server.js")).default;
+  app = (await import("../tmp/test-auth/server/server.js")).default;
 });
 
 async function load(path, cookie = "", language = "") {
@@ -79,30 +79,30 @@ test("session checks are isolated per request, including secure cookies", async 
 
 test("public URLs control the document language even with conflicting preferences", async () => {
   const [english, french] = await Promise.all([
-    load("/", "toma_locale=fr", "fr-FR"),
-    load("/fr", "toma_locale=en", "en-US"),
+    load("/en", "showroom_locale=fr", "fr-FR"),
+    load("/", "showroom_locale=en", "en-US"),
   ]);
   assert.equal(english.status, 200);
   assert.match(english.body, /<html lang="en"/);
-  assert.match(english.body, /Your next project/);
+  assert.match(english.body, /Find your next car/);
   assert.equal(french.status, 200);
   assert.match(french.body, /<html lang="fr"/);
-  assert.match(french.body, /Votre prochain projet/);
-  assert.match(french.body, /rel="canonical" href="https?:\/\/[^/"]+\/fr"/);
-  assert.match(french.body, /hreflang="en" href="https?:\/\/[^/"]+\/"/i);
-  assert.match(english.body, /hreflang="fr" href="https?:\/\/[^/"]+\/fr"/i);
+  assert.match(french.body, /Trouvez votre prochaine voiture/);
+  assert.match(french.body, /rel="canonical" href="https?:\/\/[^/"]+\/"/);
+  assert.match(french.body, /hreflang="en" href="https?:\/\/[^/"]+\/en"/i);
+  assert.match(english.body, /hreflang="fr" href="https?:\/\/[^/"]+\/"/i);
   assert.deepEqual(calls, []);
 });
 
 test("the public sign-in link carries French to the unprefixed form", async () => {
-  const home = await load("/fr", "", "en-US");
+  const home = await load("/", "", "en-US");
   assert.match(home.body, /href="\/sign-in\?lang=fr"/);
 
   const handoff = await load("/sign-in?lang=fr");
   assertRedirect(handoff, "/sign-in");
   assert.equal(handoff.headers.get("location"), "/sign-in");
   const cookie = handoff.headers.get("set-cookie");
-  assert.match(cookie, /^toma_locale=fr;/);
+  assert.match(cookie, /^showroom_locale=fr;/);
 
   const signIn = await load("/sign-in", cookie.split(";")[0], "en-US");
   assert.equal(signIn.status, 200);
@@ -113,24 +113,24 @@ test("the public sign-in link carries French to the unprefixed form", async () =
 
 test("unprefixed routes respect browser language, session preference, and reset query", async () => {
   assert.match((await load("/sign-in", "", "fr-CA")).body, /<html lang="fr"/);
-  assert.match((await load("/sign-in", "toma_locale=en", "fr-CA")).body, /<html lang="en"/);
-  assert.match((await load("/sign-in", "", "pt-BR")).body, /<html lang="en"/);
-  assertRedirect(await load("/dashboard", "toma_locale=fr"), "/fr");
+  assert.match((await load("/sign-in", "showroom_locale=en", "fr-CA")).body, /<html lang="en"/);
+  assert.match((await load("/sign-in", "", "pt-BR")).body, /<html lang="fr"/);
+  assertRedirect(await load("/dashboard", "showroom_locale=fr"), "/");
 
   const reset = await load("/reset-password?lang=fr&token=test-token");
   assert.equal(reset.headers.get("location"), "/reset-password?token=test-token");
 
-  const session = await load("/settings", "toma_locale=fr; better-auth.session_token=active");
+  const session = await load("/settings", "showroom_locale=fr; better-auth.session_token=active");
   assert.equal(session.status, 200);
   assert.match(session.body, /<html lang="fr"/);
   assert.deepEqual(calls, ["/api/auth/convex/token"]);
 });
 
 test("the sitemap contains both public home URLs", async () => {
-  const sitemap = await load("/sitemap.xml", "toma_locale=fr", "fr-FR");
+  const sitemap = await load("/sitemap.xml", "showroom_locale=fr", "fr-FR");
   assert.equal(sitemap.status, 200);
   const paths = [...sitemap.body.matchAll(/<loc>(.*?)<\/loc>/g)]
     .map(([, url]) => new URL(url).pathname)
     .sort();
-  assert.deepEqual(paths, ["/", "/fr"]);
+  assert.deepEqual(paths, ["/", "/en"]);
 });

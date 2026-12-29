@@ -14,6 +14,7 @@ export const Route = createFileRoute("/_guest")({
     "Cache-Control": "private, no-store",
   }),
   beforeLoad: ({ context }) => {
+    if (!context.convexQueryClient) throw redirect({ to: "/" });
     if (import.meta.env.SSR && context.initialToken) {
       throw redirect({ to: "/dashboard" });
     }

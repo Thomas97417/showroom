@@ -1,0 +1,127 @@
+.showroom-header {
+  margin-inline: calc(-1 * var(--edge));
+  padding-inline: var(--edge);
+  background: #0b0c0e;
+  font-size: clamp(14px, 1.1vw, 18px);
+}
+.wordmark {
+  font:
+    400 clamp(14px, 1.21vw, 22px)/1 "Michroma",
+    sans-serif;
+  letter-spacing: 0.035em;
+  text-transform: uppercase;
+}
+.wordmark span {
+  transform: skewX(-11deg);
+  -webkit-text-stroke: 0.06em;
+}
+.showroom-header nav {
+  position: absolute;
+  left: 50%;
+  transform: translateX(-50%);
+  gap: clamp(24px, 3.8vw, 72px);
+}
+.showroom-nav[aria-current]::after {
+  content: "";
+  position: absolute;
+  inset: auto 0 -1px;
+  height: 3px;
+  background: var(--primary);
+  box-shadow: 0 -4px 18px #d2ff3f25;
+}
+.selection-count {
+  display: grid;
+  place-items: center;
+  height: 18px;
+  min-width: 18px;
+  border-radius: 50%;
+  background: var(--primary);
+  color: var(--primary-foreground);
+  font-size: 11px;
+  font-weight: 800;
+}
+.language-choice:hover {
+  color: var(--primary);
+}
+.showroom-nav[aria-current] {
+  color: var(--foreground);
+}
+
+@media (min-width: 801px) and (max-width: 980px) {
+  .wordmark {
+    font-size: 12px;
+  }
+  .showroom-nav {
+    font-size: 13px;
+  }
+}
+
+@media (max-width: 800px), (max-aspect-ratio: 1/1) {
+  .wordmark {
+    font-size: clamp(10px, 3.1vw, 16px);
+    gap: 7px;
+  }
+  .showroom-header {
+    justify-content: start;
+  }
+  .showroom-header nav {
+    position: static;
+    transform: none;
+    gap: 3px;
+    margin-left: auto;
+  }
+  .showroom-nav {
+    width: 38px;
+  }
+  .showroom-nav:first-child {
+    display: none;
+  }
+  .showroom-nav svg {
+    display: block;
+  }
+  .showroom-nav span:not(.selection-count) {
+    display: none;
+  }
+  .selection-count {
+    position: absolute;
+    top: calc(50% - 19px);
+    right: 0;
+    height: 15px;
+    min-width: 15px;
+    font-size: 10px;
+  }
+  .showroom-header .icon-action {
+    width: 36px;
+  }
+  .showroom-header .icon-action svg {
+    width: 19px;
+    height: 19px;
+  }
+  .showroom-header > div {
+    gap: 0;
+  }
+  .language-choice {
+    font-size: 12px;
+    margin-left: 4px;
+    padding-block: 10px;
+  }
+}
+
+@media (max-width: 380px) {
+  .showroom-header .icon-action,
+  .showroom-nav {
+    width: 32px;
+  }
+  .showroom-header nav {
+    gap: 0;
+  }
+}
+
+@media (max-width: 420px) {
+  .showroom-header:has(a.icon-action) .wordmark span {
+    display: none;
+  }
+  .showroom-header:has(a.icon-action) .wordmark img {
+    width: 34px;
+  }
+}

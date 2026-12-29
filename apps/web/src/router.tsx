@@ -1,5 +1,5 @@
 import { ConvexQueryClient } from "@convex-dev/react-query";
-import { env } from "@my-better-t-app/env/web";
+import { convexConfig } from "@my-better-t-app/env/web";
 import { QueryClient } from "@tanstack/react-query";
 import { createRouter as createTanStackRouter } from "@tanstack/react-router";
 import { setupRouterSsrQueryIntegration } from "@tanstack/react-router-ssr-query";
@@ -23,18 +23,17 @@ export function getRouter() {
     overwriteGetLocale(() => locale);
   }
 
-  const convexUrl = env.VITE_CONVEX_URL;
-  const convexQueryClient = new ConvexQueryClient(convexUrl);
+  const convexQueryClient = convexConfig && new ConvexQueryClient(convexConfig.convexUrl);
 
   const queryClient: QueryClient = new QueryClient({
     defaultOptions: {
       queries: {
-        queryKeyHashFn: convexQueryClient.hashFn(),
-        queryFn: convexQueryClient.queryFn(),
+        queryKeyHashFn: convexQueryClient?.hashFn(),
+        queryFn: convexQueryClient?.queryFn(),
       },
     },
   });
-  convexQueryClient.connect(queryClient);
+  convexQueryClient?.connect(queryClient);
 
   const router = createTanStackRouter({
     routeTree,

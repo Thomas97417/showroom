@@ -1,4 +1,25 @@
-# Toma Stack
+# Showroom
+
+Explorez huit voitures en studio, filtrez-les par budget, énergie et carrosserie, puis comparez jusqu’à trois versions. Le choix du modèle se partage par son URL. Les favoris et la sélection du comparateur restent dans le navigateur.
+
+Avec Bun 1.4.5, lancez ces commandes à la racine et ouvrez [Showroom](http://localhost:3001/).
+
+```bash
+bun install
+bun run dev:web
+```
+
+Le [catalogue](packages/backend/convex/lib/cars.ts) est disponible sans compte. Les prix français sont indicatifs, hors options, malus et immatriculation. Les fiches contiennent les liens vers les sources.
+
+Lorsque `VITE_CONVEX_URL` et `VITE_CONVEX_SITE_URL` sont configurées, le site interroge [Convex](packages/backend/convex/showroom.ts) et active les comptes du starter. Pour que les sessions fonctionnent, définissez également `SITE_URL` et `BETTER_AUTH_SECRET` sur ce déploiement.
+
+Les flèches du clavier ou un balayage sur la voiture changent le modèle. Ouvrez la recherche avec `Ctrl+K` ou `⌘K`. La touche `Échap` ferme la fenêtre active ou la vue immersive.
+
+Consultez la [documentation des visuels](docs/visuels-showroom.md) pour les fichiers et leurs prompts. Lancez `bun run --cwd apps/web test:showroom` pour contrôler les données, les visuels et les filtres.
+
+## Documentation du starter Toma Stack
+
+Les sections suivantes décrivent le projet d’origine et la configuration des services facultatifs. La page d’accueil a été remplacée par Showroom.
 
 Un starter full-stack pour créer votre application avec **React, TanStack Start et Convex**. Il inclut l’inscription par email, un espace privé et une liste de projets que vous pouvez créer, modifier et filtrer en temps réel. L’interface utilise Tailwind CSS et shadcn/ui.
 

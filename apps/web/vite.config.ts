@@ -15,6 +15,29 @@ export default defineConfig({
     viteReact(),
   ],
   resolve: { tsconfigPaths: true },
+  environments: {
+    client: {
+      build: {
+        rolldownOptions: {
+          output: {
+            codeSplitting: {
+              groups: [
+                { name: "react", test: /node_modules\/(react|react-dom|scheduler)\// },
+                {
+                  name: "data",
+                  test: /node_modules\/(convex|@convex-dev|better-auth|@better-auth)\//,
+                },
+                {
+                  name: "router",
+                  test: /node_modules\/@tanstack\/(react-router|router-core|history)\//,
+                },
+              ],
+            },
+          },
+        },
+      },
+    },
+  },
   server: {
     port: appConfig.devPort,
   },

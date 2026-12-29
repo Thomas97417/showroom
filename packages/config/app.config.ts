@@ -1,9 +1,9 @@
 // Shared by Vite, the browser and Convex. Only put public values here.
 export const appConfig = {
-  name: "Toma Stack",
-  language: "en",
-  logo: "/toma.svg",
-  repositoryUrl: "https://github.com/Thomas97417/toma-stack",
+  name: "Showroom",
+  language: "fr",
+  logo: "/showroom.svg",
+  repositoryUrl: "https://github.com/Thomas97417/showroom",
   devPort: 3001,
   theme: {
     default: "system" satisfies "system" | "light" | "dark",

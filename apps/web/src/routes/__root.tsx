@@ -8,8 +8,10 @@ import {
   Scripts,
   createRootRouteWithContext,
   useRouteContext,
+  useMatches,
 } from "@tanstack/react-router";
 import { createIsomorphicFn } from "@tanstack/react-start";
+import { lazy, Suspense } from "react";
 
 import { Toaster } from "@/components/ui/toast";
 import CurrentUserProvider from "@/components/current-user-provider";
@@ -24,21 +26,28 @@ import ErrorBoundary from "../components/error-boundary";
 import NotFound from "../components/not-found";
 import appCss from "../index.css?url";
 import { ThemeProvider } from "@/components/theme-provider";
-import { PostHogProvider } from "posthog-js/react";
 
 // Only the initial document needs a server token. The provider owns it after hydration.
 const readInitialToken = createIsomorphicFn()
   .server(() => getInitialToken())
   .client(() => null);
 
+const PostHogProvider = lazy(() =>
+  import("posthog-js/react").then((module) => ({ default: module.PostHogProvider })),
+);
+
 function Analytics({ children }: React.PropsWithChildren) {
   if (!analytics) return children;
-  return <PostHogProvider {...analytics}>{children}</PostHogProvider>;
+  return (
+    <Suspense fallback={children}>
+      <PostHogProvider {...analytics}>{children}</PostHogProvider>
+    </Suspense>
+  );
 }
 
 interface RouterAppContext {
   queryClient: QueryClient;
-  convexQueryClient: ConvexQueryClient;
+  convexQueryClient: ConvexQueryClient | null;
 }
 
 export const Route = createRootRouteWithContext<RouterAppContext>()({
@@ -76,13 +85,6 @@ export const Route = createRootRouteWithContext<RouterAppContext>()({
             : `/generated/site-${getLocale()}.webmanifest`,
       },
       {
-        rel: "preload",
-        as: "font",
-        type: "font/woff2",
-        href: "/fonts/dm-sans.woff2",
-        crossOrigin: "anonymous",
-      },
-      {
         rel: "stylesheet",
         href: appCss,
       },
@@ -93,7 +95,7 @@ export const Route = createRootRouteWithContext<RouterAppContext>()({
   beforeLoad: async ({ context }) => {
     const initialToken = await readInitialToken();
     if (initialToken) {
-      context.convexQueryClient.serverHttpClient?.setAuth(initialToken);
+      context.convexQueryClient?.serverHttpClient?.setAuth(initialToken);
     }
     return { initialToken };
   },
@@ -101,40 +103,49 @@ export const Route = createRootRouteWithContext<RouterAppContext>()({
   notFoundComponent: NotFound,
 });
 
-function RootDocument() {
+function SessionProvider({ children }: React.PropsWithChildren) {
   const context = useRouteContext({ from: Route.id });
+  if (!context.convexQueryClient) return children;
   return (
     <ConvexBetterAuthProvider
       client={context.convexQueryClient.convexClient}
       authClient={authClient}
       initialToken={context.initialToken}
     >
-      <html lang={getLocale()} suppressHydrationWarning>
-        <head>
-          <HeadContent />
-        </head>
-        <body>
-          <Analytics>
-            <ThemeProvider
-              attribute="class"
-              defaultTheme={appConfig.theme.default}
-              disableTransitionOnChange
-              storageKey={appConfig.theme.storageKey}
-            >
-              <CurrentUserProvider>
-                <RouterDevtoolsProvider>
-                  <Header />
-                  <main id="main">
-                    <Outlet />
-                  </main>
-                </RouterDevtoolsProvider>
-              </CurrentUserProvider>
-              <Toaster />
-              <Scripts />
-            </ThemeProvider>
-          </Analytics>
-        </body>
-      </html>
+      <CurrentUserProvider>{children}</CurrentUserProvider>
     </ConvexBetterAuthProvider>
+  );
+}
+
+function RootDocument() {
+  const context = useRouteContext({ from: Route.id });
+  const inShowroom = useMatches({ select: (matches) => matches.at(-1)?.routeId === "/" });
+  return (
+    <html lang={getLocale()} suppressHydrationWarning>
+      <head>
+        <HeadContent />
+      </head>
+      <body>
+        <Analytics>
+          <ThemeProvider
+            attribute="class"
+            defaultTheme={appConfig.theme.default}
+            disableTransitionOnChange
+            storageKey={appConfig.theme.storageKey}
+          >
+            <SessionProvider>
+              <RouterDevtoolsProvider>
+                {!inShowroom && context.convexQueryClient && <Header />}
+                <main id="main">
+                  <Outlet />
+                </main>
+              </RouterDevtoolsProvider>
+            </SessionProvider>
+            <Toaster />
+            <Scripts />
+          </ThemeProvider>
+        </Analytics>
+      </body>
+    </html>
   );
 }
